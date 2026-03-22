@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas para Ti</title>
+    <style>
+        :root {
+            --color-petalo: #ffeb3b;
+            --color-centro: #fbc02d;
+            --color-tallo: #4caf50;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fffde7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .contenedor-flores {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .flor {
+            position: relative;
+            animation: aparecer 2s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Retraso para que las flores aparezcan una por una */
+        .flor:nth-child(2) { animation-delay: 0.5s; }
+        .flor:nth-child(3) { animation-delay: 1s; }
+
+        .petalos {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            animation: girar 10s linear infinite;
+        }
+
+        .petalo {
+            position: absolute;
+            width: 40px;
+            height: 70px;
+            background-color: var(--color-petalo);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform-origin: top center;
+            border: 1px solid #fdd835;
+        }
+
+        /* Posicionamiento de los pétalos */
+        .p1 { transform: translate(-50%, 0) rotate(0deg); }
+        .p2 { transform: translate(-50%, 0) rotate(45deg); }
+        .p3 { transform: translate(-50%, 0) rotate(90deg); }
+        .p4 { transform: translate(-50%, 0) rotate(135deg); }
+        .p5 { transform: translate(-50%, 0) rotate(180deg); }
+        .p6 { transform: translate(-50%, 0) rotate(225deg); }
+        .p7 { transform: translate(-50%, 0) rotate(270deg); }
+        .p8 { transform: translate(-50%, 0) rotate(315deg); }
+
+        .centro {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-centro);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .tallo {
+            width: 8px;
+            height: 150px;
+            background-color: var(--color-tallo);
+            margin: 0 auto;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .mensaje {
+            text-align: center;
+            color: #5d4037;
+            opacity: 0;
+            animation: subirTexto 2s ease-out 2s forwards;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        p { font-size: 1.2rem; font-style: italic; }
+
+        @keyframes aparecer {
+            from { transform: translateY(100px) scale(0); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes subirTexto {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-flores">
+        <div class="flor">
+            <div class="petalos">
+                <div class="centro"></div>
+                <div class="petalo p1"></div>
+                <div class="petalo p2"></div>
+                <div class="petalo p3"></div>
+                <div class="petalo p4"></div>
+                <div class="petalo p5"></div>
+                <div class="petalo p6"></div>
+                <div class="petalo p7"></div>
+                <div class="petalo p8"></div>
+            </div>
+            <div class="tallo"></div>
+        </div>
+
+        <div class="flor">
+            <div class="petalos">
+                <div class="centro"></div>
+                <div class="petalo p1"></div>
+                <div class="petalo p2"></div>
+                <div class="petalo p3"></div>
+                <div class="petalo p4"></div>
+                <div class="petalo p5"></div>
+                <div class="petalo p6"></div>
+                <div class="petalo p7"></div>
+                <div class="petalo p8"></div>
+            </div>
+            <div class="tallo"></div>
+        </div>
+
+        <div class="flor">
+            <div class="petalos">
+                <div class="centro"></div>
+                <div class="petalo p1"></div>
+                <div class="petalo p2"></div>
+                <div class="petalo p3"></div>
+                <div class="petalo p4"></div>
+                <div class="petalo p5"></div>
+                <div class="petalo p6"></div>
+                <div class="petalo p7"></div>
+                <div class="petalo p8"></div>
+            </div>
+            <div class="tallo"></div>
+        </div>
+    </div>
+
+    <div class="mensaje">
+        <h1>Flores amarillas para ti</h1>
+        <p>"Porque cada detalle cuenta y tu luz ilumina todo alrededor."</p>
+    </div>
+
+</body>
+</html>
